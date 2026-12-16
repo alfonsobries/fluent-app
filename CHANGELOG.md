@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.10.1](https://github.com/alfonsobries/fluent-app/compare/v1.10.0...v1.10.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* enable Cmd+V and other editing shortcuts in Settings ([#42](https://github.com/alfonsobries/fluent-app/issues/42)) ([977c711](https://github.com/alfonsobries/fluent-app/commit/977c711e863b262b8e38a581b32ad7d03dc3ed20))
+
 ## [1.10.0](https://github.com/alfonsobries/fluent-app/compare/v1.9.0...v1.10.0) (2026-10-28)
 
 
