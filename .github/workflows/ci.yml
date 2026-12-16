@@ -9,7 +9,7 @@ on:
 jobs:
   swift:
     name: Swift Build, Test, Coverage
-    runs-on: macos-14
+    runs-on: macos-15
 
     steps:
       - name: Checkout
