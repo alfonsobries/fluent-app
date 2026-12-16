@@ -36,6 +36,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         guard let controller = Self.sharedController else { return }
 
         NSApp.setActivationPolicy(.accessory)
+        setupMainMenu()
         setupStatusItem()
         bind(to: controller)
         try? updater.start()
@@ -46,6 +47,33 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         // should surface the settings window instead of a phantom empty one.
         showSettingsWindow()
         return false
+    }
+
+    // Never visible in an accessory app, but AppKit resolves the standard
+    // editing shortcuts (Cmd+V, Cmd+C…) through the main menu.
+    private func setupMainMenu() {
+        let appMenu = NSMenu()
+        appMenu.addItem(withTitle: "Quit Fluent App", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+
+        let editMenu = NSMenu(title: "Edit")
+        editMenu.addItem(withTitle: "Undo", action: Selector(("undo:")), keyEquivalent: "z")
+        editMenu.addItem(withTitle: "Redo", action: Selector(("redo:")), keyEquivalent: "Z")
+        editMenu.addItem(.separator())
+        editMenu.addItem(withTitle: "Cut", action: #selector(NSText.cut(_:)), keyEquivalent: "x")
+        editMenu.addItem(withTitle: "Copy", action: #selector(NSText.copy(_:)), keyEquivalent: "c")
+        editMenu.addItem(withTitle: "Paste", action: #selector(NSText.paste(_:)), keyEquivalent: "v")
+        editMenu.addItem(withTitle: "Select All", action: #selector(NSText.selectAll(_:)), keyEquivalent: "a")
+
+        let windowMenu = NSMenu(title: "Window")
+        windowMenu.addItem(withTitle: "Close", action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
+
+        let mainMenu = NSMenu()
+        for submenu in [appMenu, editMenu, windowMenu] {
+            let item = NSMenuItem(title: submenu.title, action: nil, keyEquivalent: "")
+            item.submenu = submenu
+            mainMenu.addItem(item)
+        }
+        NSApp.mainMenu = mainMenu
     }
 
     private func setupStatusItem() {
