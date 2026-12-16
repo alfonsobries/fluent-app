@@ -14,7 +14,7 @@ permissions:
 jobs:
   prepare:
     name: Prepare Release
-    runs-on: macos-14
+    runs-on: macos-15
     outputs:
       version: ${{ steps.version.outputs.value }}
       tag: ${{ steps.version.outputs.tag }}
@@ -45,7 +45,7 @@ jobs:
   build:
     name: Build
     needs: prepare
-    runs-on: macos-14
+    runs-on: macos-15
 
     steps:
       - name: Checkout
@@ -95,7 +95,7 @@ jobs:
   release:
     name: Publish Release
     needs: [prepare, build]
-    runs-on: macos-14
+    runs-on: macos-15
 
     steps:
       - name: Checkout
